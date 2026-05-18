@@ -1,0 +1,66 @@
+{
+  "name": "firebase-database-editor",
+  "displayName": "Firebase Database Editor",
+  "description": "Pull and directly edit a Firebase Realtime Database as a JSON",
+  "version": "0.0.1",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.120.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "firebase-database-editor.openEditor",
+        "title": "Firebase Database Editor: Open Editor"
+      },
+      {
+        "command": "firebase-database-editor.serviceAccountAdd",
+        "title": "Firebase Database Editor: Add Service Account"
+      },
+      {
+        "command": "firebase-database-editor.serviceAccountRemove",
+        "title": "Firebase Database Editor: Remove Service Account"
+      },
+      {
+        "command": "firebase-database-editor.serviceAccountList",
+        "title": "Firebase Database Editor: List/Edit Service Accounts"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "npm run check-types && npm run lint && node esbuild.js --production",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "vsce package --allow-missing-repository",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.120.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^3.9.1",
+    "esbuild": "^0.27.3",
+    "eslint": "^9.39.3",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.56.1"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.10.0"
+  }
+}
