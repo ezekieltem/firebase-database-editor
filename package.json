@@ -2,8 +2,16 @@
   "name": "firebase-database-editor",
   "displayName": "Firebase Database Editor",
   "description": "Pull and directly edit a Firebase Realtime Database as a JSON",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ezekieltem/firebase-database-editor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ezekieltem/firebase-database-editor/issues"
+  },
+  "homepage": "https://github.com/ezekieltem/firebase-database-editor#readme",
   "engines": {
     "vscode": "^1.120.0"
   },
@@ -39,7 +47,7 @@
     "watch": "npm-run-all -p watch:*",
     "watch:esbuild": "node esbuild.js --watch",
     "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
-    "package": "vsce package --allow-missing-repository",
+    "package": "vsce package",
     "compile-tests": "tsc -p . --outDir out",
     "watch-tests": "tsc -p . -w --outDir out",
     "pretest": "npm run compile-tests && npm run compile && npm run lint",
