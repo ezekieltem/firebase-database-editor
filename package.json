@@ -4,6 +4,7 @@
   "description": "Pull and directly edit a Firebase Realtime Database as a JSON",
   "version": "1.0.0",
   "license": "MIT",
+  "publisher": "ezekieltem",
   "repository": {
     "type": "git",
     "url": "https://github.com/ezekieltem/firebase-database-editor.git"
